@@ -63,6 +63,12 @@ The reader checks for changes about every 20 seconds. It shows a notice; choose 
 
 ## Build and contribute
 
+On x86-64 Linux with Nix flakes enabled, run `nix run .` from the checkout to run the tests and write the versioned PBW and SHA256SUMS to `build/`. The builder downloads Pebble Tool 5.1.2, SDK 4.44 and project dependencies at runtime. It caches the SDK under `$XDG_CACHE_HOME/t3-pebble` (normally `~/.cache/t3-pebble`). Network access is required.
+
+`nix build` packages the build command. `nix develop` provides the development shell with `build-t3-pebble` on PATH. Rerun `nix run .` to include the latest tracked source changes.
+
+### Manual build
+
 Install Node.js 22+, a C compiler for native model tests, Python 3, [Pebble Tool](https://developer.repebble.com/), and SDK 4.44.
 
 ```sh
