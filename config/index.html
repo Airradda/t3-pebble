@@ -13,7 +13,7 @@ body{margin:0;padding:28px 22px;max-width:480px}h1{font-size:28px;margin:0 0 26p
 <p data-i18n="cfg_server_help"></p>
 <label for="code" data-i18n="cfg_code"></label><input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
 <p data-i18n="cfg_code_help"></p>
-<label for="access" data-i18n="cfg_access"></label><select id="access"><option value="read-only" data-i18n="cfg_read"></option><option value="approval-required" data-i18n="cfg_approval"></option><option value="full-access" data-i18n="cfg_full"></option></select>
+<label for="access" data-i18n="cfg_access"></label><select id="access"><option value="read-only" data-i18n="cfg_read"></option><option value="approval-required" data-i18n="cfg_approval"></option><option value="auto-accept-edits" data-i18n="cfg_edits"></option><option value="auto" data-i18n="cfg_auto"></option><option value="full-access" data-i18n="cfg_full"></option></select>
 <p id="access-help"></p>
 <p id="error" role="alert" hidden></p><button type="submit" data-i18n="cfg_connect"></button>
 </form>
@@ -27,9 +27,9 @@ var submitted=false,importedUrl='',parsePairingInput=__PAIRING_INPUT__;
 var server=document.getElementById('server'),code=document.getElementById('code'),access=document.getElementById('access'),error=document.getElementById('error'),language=document.getElementById('language');
 Object.keys(catalogs).forEach(function(id){var option=document.createElement('option');option.value=id;option.textContent=catalogs[id].language;language.appendChild(option);});
 language.value=catalogs[initial.language]?initial.language:'en';
-server.value=initial.url||'';access.value=initial.access||'read-only';
+server.value=initial.url||'';access.value=initial.access||'read-only';if(!access.value)access.value='read-only';
 function t(key){return catalogs[language.value].strings[key]||catalogs.en.strings[key];}
-function help(){document.getElementById('access-help').textContent=t(access.value==='read-only'?'cfg_read_help':'cfg_write_help');}
+function help(){document.getElementById('access-help').textContent=t(access.options[access.selectedIndex].getAttribute('data-i18n')+'_help');}
 function translate(){document.documentElement.lang=language.value;Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'),function(el){el.textContent=t(el.getAttribute('data-i18n'));});help();}
 language.onchange=translate;access.onchange=help;translate();
 document.getElementById('disconnect').hidden=!initial.connected;

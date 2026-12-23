@@ -12,26 +12,28 @@ test('connexion directe uniquement en HTTPS ou à travers le VPN, sans identifia
   for (const url of ['http://example.org', 'https://user:secret@example.org', 'https://example.org/path', 'https://example.org?token=a', 'http://100.128.0.1', 'https://a:65536', 'javascript:alert(1)']) assert.throws(() => origin(url));
 });
 
-test('appairage OAuth PKCE complet par code, sans redirection ni service hébergé', async () => {
-  const config = {code: 'one-time-secret', access: 'read-only', verifier: crypto.randomBytes(32).toString('hex'), state: crypto.randomBytes(32).toString('hex')};
-  const seen = [];
-  const client = new Client({url: 'http://127.0.0.1:22722', request(options, cb) {
-    seen.push(options); const path = new URL(options.url).pathname;
-    if (path.endsWith('/register')) return cb(null, {status: 201, body: JSON.stringify({client_id: 'signed-client'})});
-    if (path.endsWith('/decision')) {
-      const body = JSON.parse(options.body);
-      assert.equal(body.authorization.code_challenge, crypto.createHash('sha256').update(config.verifier).digest('base64url'));
-      assert.deepEqual(body.decision, {_tag: 'pairing-code', code: config.code, access: 'read-only'});
-      return cb(null, {status: 200, body: JSON.stringify({redirectTo: 'http://127.0.0.1/t3-pebble?code=auth-code&state=' + config.state + '&iss=http%3A%2F%2F127.0.0.1%3A22722'})});
-    }
-    const form = new URLSearchParams(options.body);
-    assert.equal(form.get('code_verifier'), config.verifier); assert.equal(form.get('code'), 'auth-code');
-    cb(null, {status: 200, body: JSON.stringify({access_token: 'bearer', token_type: 'Bearer', expires_in: 600})});
-  }});
-  const connection = await new Promise((resolve, reject) => client.pair(config, (e, value) => e ? reject(e) : resolve(value)));
-  assert.equal(connection.token, 'bearer'); assert.equal(connection.access, 'read-only'); assert.equal(seen.length, 3);
-  assert.equal(JSON.parse(seen[0].body).software_id, 't3-pebble');
-});
+for (const access of ['read-only', 'approval-required', 'auto-accept-edits', 'auto', 'full-access']) {
+  test('OAuth PKCE pairing preserves ' + access, async () => {
+    const config = {code: 'one-time-secret', access, verifier: crypto.randomBytes(32).toString('hex'), state: crypto.randomBytes(32).toString('hex')};
+    const seen = [];
+    const client = new Client({url: 'http://127.0.0.1:22722', request(options, cb) {
+      seen.push(options); const path = new URL(options.url).pathname;
+      if (path.endsWith('/register')) return cb(null, {status: 201, body: JSON.stringify({client_id: 'signed-client'})});
+      if (path.endsWith('/decision')) {
+        const body = JSON.parse(options.body);
+        assert.equal(body.authorization.code_challenge, crypto.createHash('sha256').update(config.verifier).digest('base64url'));
+        assert.deepEqual(body.decision, {_tag: 'pairing-code', code: config.code, access});
+        return cb(null, {status: 200, body: JSON.stringify({redirectTo: 'http://127.0.0.1/t3-pebble?code=auth-code&state=' + config.state + '&iss=http%3A%2F%2F127.0.0.1%3A22722'})});
+      }
+      const form = new URLSearchParams(options.body);
+      assert.equal(form.get('code_verifier'), config.verifier); assert.equal(form.get('code'), 'auth-code');
+      cb(null, {status: 200, body: JSON.stringify({access_token: 'bearer', token_type: 'Bearer', expires_in: 600})});
+    }});
+    const connection = await new Promise((resolve, reject) => client.pair(config, (e, value) => e ? reject(e) : resolve(value)));
+    assert.equal(connection.token, 'bearer'); assert.equal(connection.access, access); assert.equal(seen.length, 3);
+    assert.equal(JSON.parse(seen[0].body).software_id, 't3-pebble');
+  });
+}
 
 test('une réponse OAuth avec un autre état ne fournit pas de jeton', async () => {
   let count = 0;

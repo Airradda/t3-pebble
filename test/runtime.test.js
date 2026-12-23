@@ -25,6 +25,9 @@ test('les réglages embarqués ne transmettent aucun jeton existant au navigateu
 function formRuntime(initial = {}) {
   const template = require('../src/pkjs/config-page');
   const elements = new Map();
+  const options = Array.from(template.matchAll(/<option value="([^"]+)" data-i18n="(cfg_[^"]+)"/g),
+    ([, value, key]) => ({value, getAttribute() {return key;}}));
+  elements.set('access', {options, get selectedIndex() {return options.findIndex(option => option.value === this.value);}});
   const document = {documentElement: {}, querySelectorAll() {return [];}, createElement() {return {};}, getElementById(id) {if (!elements.has(id)) elements.set(id, {appendChild() {}});return elements.get(id);}};
   const window = {crypto: crypto.webcrypto, location: {href: ''}};
   const script = template.match(/<script>([\s\S]*)<\/script>/)[1].replace('__INITIAL_CONFIG__', JSON.stringify(initial));
@@ -204,3 +207,20 @@ test('replacing an imported link never reuses its code for a different server', 
   assert.equal(server.value, 'https://second.example.org');
   assert.equal(code.value, 'SECOND');
 });
+
+for (const access of ['auto-accept-edits', 'auto']) {
+  test('settings restore and submit ' + access + ' with translated help', () => {
+    const {document, result} = formRuntime({url: 'https://t3.example', access});
+    const help = document.getElementById('access-help');
+    const english = help.textContent;
+    assert.ok(english);
+    const language = document.getElementById('language');
+    language.value = 'fr';
+    language.onchange();
+    assert.ok(help.textContent);
+    assert.notEqual(help.textContent, english);
+    document.getElementById('code').value = 'pairing-code';
+    document.getElementById('connect').onsubmit({preventDefault() {}});
+    assert.equal(result().access, access);
+  });
+}

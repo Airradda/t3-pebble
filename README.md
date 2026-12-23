@@ -18,7 +18,9 @@ Direct server links, hosted T3 pairing links, and `t3code://pair?pairingUrl=...`
 
 One connection discovers threads on that server and its linked machines. Your phone must reach the server, using HTTPS or your own Tailscale VPN. There is no developer-hosted relay, account, or configuration website. The settings page is bundled with the app.
 
-Read-only is the initial permission. Sending replies, requesting a summary, settling, or snoozing requires suitable T3 permissions. Full access can let agents act without approval; grant it only when intended. Changing permissions requires a new pairing code. Changing the language does not.
+Watch permissions default to **Read only**. You can also choose **Supervised**, **Auto-accept edits**, **Auto**, or **Full access**. Choose **Auto** to cap the watch’s access at Auto. New threads still use the project’s defaults within that limit.
+
+Sending replies, requesting a summary, settling, or snoozing requires suitable T3 permissions. Full access can let agents act without approval; grant it only when intended. Changing permissions requires a new pairing code. Changing the language does not.
 
 ## Buttons
 
