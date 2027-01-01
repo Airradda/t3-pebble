@@ -10,7 +10,7 @@ The watch is a native C app. `thread-list.c` contains a host-testable bounded li
 npm ci
 npm run check
 pebble sdk install 4.44
-npm run release
+npm run package
 ```
 
 Pebble Tool 5.1.2 also requires `uv` on PATH to create its SDK Python environment. Install it with `python3 -m pip install uv` if needed.

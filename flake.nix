@@ -31,7 +31,7 @@
           pebble sdk activate 4.44
           npm ci --no-audit --no-fund
           npm run check
-          npm run release
+          npm run package
           mkdir -p "$out"
           cp build/t3-pebble-v*.pbw build/SHA256SUMS "$out/"
           cd "$out"
