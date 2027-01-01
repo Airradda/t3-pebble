@@ -30,7 +30,7 @@ The initial public version was prepared with Codex through T3 Code, using gpt-6.
 ## Pull requests
 
 1. Keep one behavior change per PR where practical. Explain the trigger and resulting behavior.
-2. Run `npm ci` and `npm run check`. A watch change also needs `npm run release` and an emery emulator check.
+2. Run `npm ci` and `npm run check`. A watch change also needs `npm run package` and an emery emulator check.
 3. Add tests for changed behavior and meaningful failure cases. Avoid tests that simply repeat the implementation.
 4. Include synthetic screenshots for layout changes and state which hardware/phone combinations were actually checked.
 5. Update translations together or leave an untranslated key absent so English fallback applies. See [TRANSLATING.md](TRANSLATING.md).

@@ -1,10 +1,9 @@
 # T3 for Pebble
 
-Read your T3 Code threads and reply from a Pebble Time 2. Buttons, saved replies, and system dictation. An independent, unofficial client, published by G-Cyrille under the MIT license.
+Read your T3 Code threads and reply from a Pebble Time 2. Buttons, saved replies, and system dictation. This is Airradda’s source-only fork of [G-Cyrille/t3-pebble](https://github.com/G-Cyrille/t3-pebble), an unofficial client under the MIT license. Upstream authorship and license notices are retained. This fork publishes no store listing or prebuilt releases; build locally using the instructions below.
 
-![Thread list](store/screenshots/emery_threads.png)
+![Thread list](docs/screenshots/emery_threads.png)
 
-[Install from the Pebble Appstore](https://apps.repebble.com/f09e2c791fbb4dd6a175e69b) · [Download 1.1.0](https://github.com/G-Cyrille/t3-pebble/releases/tag/v1.1.0)
 
 English is the default. French is available in the Pebble app settings. [More translations are welcome](TRANSLATING.md).
 
@@ -56,7 +55,7 @@ The reader checks for changes about every 20 seconds. It shows a notice; choose 
 
 - **Pebble Time 2 / emery** is the only packaged watch platform in 1.0.
 - **Android** has been used on physical hardware. Release UI, pairing, pagination, and language changes are also checked in the Time 2 emulator.
-- **iPhone reports are welcome.** Setup and dictation have not been validated on iOS. Please use the [iPhone compatibility issue form](https://github.com/G-Cyrille/t3-pebble/issues/new?template=iphone_compatibility.yml) with your iOS and Pebble app versions. Share both successes and failures.
+- **iPhone reports are welcome.** Setup and dictation have not been validated on iOS. Please use the [iPhone compatibility issue form](https://github.com/Airradda/t3-pebble/issues/new?template=iphone_compatibility.yml) with your iOS and Pebble app versions. Share both successes and failures.
 - Dictation depends on the phone app, its configured service, and network access. It can be unavailable even when reading works. There is no app-specific speech service.
 - T3 needs OAuth PKCE pairing and `t3_environment_read`, `t3_environment_links`, `t3_thread_list`, `t3_thread_read`, `t3_thread_send`, `t3_thread_organize`, `t3_project_list`, and `t3_thread_launch`. The integration was checked against the 0.1.8 nightly API of 2026-11-07. Nightly APIs can change; older or different versions may require updates.
 - Accented Latin text is supported by the system fonts. Other scripts need font and layout validation. Existing conversations are never translated.
@@ -74,15 +73,15 @@ Install Node.js 22+, a C compiler for native model tests, Python 3, [Pebble Tool
 ```sh
 npm ci
 npm run check
-npm run release
+npm run package
 pebble install --emulator emery build/t3-pebble-v1.1.0.pbw
 ```
 
-`pebble build` also regenerates translations and the embedded settings page. Release packaging removes SDK source maps containing local paths. [Development](docs/development.md), [contribution policy](CONTRIBUTING.md), [planned work](TODO.md), and [publication procedure](store/PUBLISHING.md).
+`pebble build` also regenerates translations and the embedded settings page. Release packaging removes SDK source maps containing local paths. [Development](docs/development.md), [contribution policy](CONTRIBUTING.md), [planned work](TODO.md), and [upstream release notes](docs/upstream-release-notes.md).
 
 AI-assisted issues and PRs are welcome. Disclose the agents and models used for writing and implementation. [Details and examples](CONTRIBUTING.md#ai-assisted-contributions).
 
-[Privacy policy](https://g-cyrille.github.io/t3-pebble/privacy.html) · [Security reporting](SECURITY.md) · [Releases](https://github.com/G-Cyrille/t3-pebble/releases)
+[Privacy policy](docs/privacy.html) · [Security reporting](SECURITY.md)
 
 ## En français
 

@@ -11,7 +11,7 @@
     "prepare-config": "node scripts/prepare-locales.js && node scripts/prepare-config.js",
     "build": "npm run prepare-config && pebble build",
     "check": "npm run prepare-config && node scripts/check-js.js && npm test",
-    "release": "npm run build && python3 scripts/package-release.py"
+    "package": "npm run build && python3 scripts/package-release.py"
   },
   "dependencies": {
     "js-sha256": "0.11.1"
@@ -70,6 +70,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/G-Cyrille/t3-pebble.git"
+    "url": "https://github.com/Airradda/t3-pebble.git"
   }
 }
